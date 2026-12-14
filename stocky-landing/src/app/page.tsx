@@ -1,33 +1,48 @@
 import Link from "next/link";
-import HeroTerminal from "@/components/HeroTerminal";
-import PlatformSwitcher from "@/components/PlatformSwitcher";
 
 const APP_URL = "https://llm.stockyai.xyz";
 const BLOG_URL = "https://terminal.stockyai.xyz/blog";
 const WHATSAPP_URL = "https://chat.whatsapp.com/E2iyS3SmHcj9zJq8tUyPxk";
+const IMG = "/home-static/img";
 
-// Published figures, shown as stated. Period and basis sit next to them.
-const START_L = 15;
-const END_L = 37.62;
-const METRICS = [
-  { value: "150%+", label: "Returns since June 2025" },
+// Published figures, shown exactly as stated; period and basis sit beside them.
+const PROOF = [
+  { value: "150%+", label: "Returns" },
   { value: "3.29", label: "Sharpe ratio" },
   { value: "72.9%", label: "Win rate" },
 ];
 
+function Mark() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="text-signal"
+      aria-hidden
+    >
+      <path d="M3 21l5.2-9.2c.9-1.6 2.6-1.4 2.8.4l.4 3.4c.2 1.6 1.9 1.9 2.8.5L21 3" />
+    </svg>
+  );
+}
+
 function Wordmark() {
   return (
     <span className="flex items-center gap-2">
-      {/* The Stocky stroke mark, redrawn as SVG in the single accent. */}
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="text-signal" aria-hidden>
-        <path d="M3 21l5.2-9.2c.9-1.6 2.6-1.4 2.8.4l.4 3.4c.2 1.6 1.9 1.9 2.8.5L21 3" />
-      </svg>
-      <span className="font-display text-[24px] leading-none text-ink">Stocky</span>
+      <Mark />
+      <span className="font-display text-[24px] leading-none text-ink">
+        Stocky
+      </span>
     </span>
   );
 }
 
-function PrimaryCta({ className = "" }: { className?: string }) {
+function Button({ className = "" }: { className?: string }) {
   return (
     <a
       href={APP_URL}
@@ -47,35 +62,43 @@ function Header() {
     { href: "/signals", label: "Signals", external: false },
   ];
   return (
-    <header className="relative z-20 border-b border-line">
-      <nav className="mx-auto flex h-16 max-w-[76rem] items-center justify-between gap-3 px-4 md:px-8">
+    <header className="relative z-20">
+      <nav className="mx-auto flex h-16 max-w-[80rem] items-center justify-between gap-3 px-4 md:h-20 md:px-10">
         <Link href="/" aria-label="Stocky home">
           <Wordmark />
         </Link>
         <div className="flex items-center gap-1 md:gap-2">
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center md:flex">
             {links.map((l) => (
               <a
                 key={l.label}
                 href={l.href}
                 {...(l.external ? { target: "_blank", rel: "noopener" } : {})}
-                className="rounded-md px-3 py-2 text-[14px] text-ink-2 transition-colors hover:bg-surface hover:text-ink"
+                className="rounded-md px-3 py-2 text-[14px] text-ink-2 transition-colors hover:text-ink"
               >
                 {l.label}
               </a>
             ))}
           </div>
-          <PrimaryCta className="ml-1 h-10 min-h-10 px-4 text-[14px]" />
+          <Button className="ml-2 h-10 min-h-10 px-4 text-[14px]" />
           <details className="menu relative md:hidden">
             <summary
               aria-label="Menu"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md text-ink-2 hover:bg-surface hover:text-ink"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md text-ink-2 hover:text-ink"
             >
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-                <path d="M2 5h14M2 9h14M2 13h14" />
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                aria-hidden
+              >
+                <path d="M2 6h14M2 12h14" />
               </svg>
             </summary>
-            <div className="card absolute right-0 top-12 w-48 rounded-lg p-1.5">
+            <div className="card absolute right-0 top-12 w-44 rounded-lg p-1.5">
               {links.map((l) => (
                 <a
                   key={l.label}
@@ -96,232 +119,206 @@ function Header() {
 
 function Hero() {
   return (
-    <section className="mx-auto max-w-[76rem] px-4 pb-16 pt-10 md:px-8 md:pb-24 md:pt-14">
-      <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
-        <h1 className="font-display display-xl text-ink">
-          The AI trading desk for Indian markets.
-        </h1>
-        <div className="lg:pb-2">
-          <p className="max-w-[46ch] text-[17px] leading-relaxed text-ink-2">
-            Stock analysis on NSE and BSE, portfolio automation, and trade execution through Zerodha.{" "}
-            <span className="text-ink">Precision. Discipline. Edge.</span>
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <PrimaryCta />
-            <a href="/terminal" className="text-[15px] text-ink-2 underline-offset-4 transition-colors hover:text-ink hover:underline">
-              Explore Terminal <span aria-hidden>→</span>
-            </a>
-          </div>
+    <section className="mx-auto max-w-[80rem] px-4 pt-10 md:px-10 md:pt-20">
+      <h1 className="font-display max-w-[16ch] text-[clamp(3.25rem,7.4vw,6.75rem)] leading-[0.9] text-ink">
+        Your AI desk for Indian markets.
+      </h1>
+      <div className="mt-6 flex flex-col gap-6 md:mt-8 md:flex-row md:items-center md:justify-between">
+        <p className="max-w-[34ch] text-[17px] leading-snug text-ink-2 md:text-[19px]">
+          Analysis, automation and Zerodha execution for NSE and BSE.
+        </p>
+        <div className="flex items-center gap-6">
+          <Button />
+          <a
+            href="/terminal"
+            className="text-[15px] text-ink-2 transition-colors hover:text-ink"
+          >
+            Explore Terminal <span aria-hidden>→</span>
+          </a>
         </div>
       </div>
-      <div className="mt-10 md:mt-12">
-        <HeroTerminal />
-      </div>
-    </section>
-  );
-}
 
-function TrackRecord() {
-  const startPct = (START_L / END_L) * 100;
-  return (
-    <section aria-labelledby="track" className="border-y border-line bg-surface/40">
-      <div className="mx-auto grid max-w-[76rem] gap-10 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
-        <div>
-          <h2 id="track" className="font-display text-[clamp(2.25rem,3.6vw,3.25rem)] leading-[0.95] text-ink">
-            Track record
-          </h2>
-          <p className="mt-4 max-w-[38ch] text-[16px] leading-relaxed text-ink-2">
-            15L to 37.62L. Eight months. One system.
-          </p>
-          <dl className="mt-6 space-y-2 text-[14px]">
-            <div className="flex gap-3">
-              <dt className="w-24 shrink-0 text-ink-3">Period</dt>
-              <dd className="text-ink-2">June 2025 to February 2026</dd>
-            </div>
-            <div className="flex gap-3">
-              <dt className="w-24 shrink-0 text-ink-3">Capital</dt>
-              <dd className="num text-ink-2">₹15L starting capital</dd>
-            </div>
-          </dl>
-          <p className="mt-6 text-[14px] text-ink-2">Past results do not predict future results.</p>
-        </div>
-
-        <div>
-          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
-            {METRICS.map((m) => (
-              <div key={m.label} className="bg-canvas px-5 py-6">
-                <div className="num font-display text-[clamp(3rem,5vw,4.25rem)] leading-none text-ink">
-                  {m.value}
-                </div>
-                <div className="mt-3 text-[14px] text-ink-2">{m.label}</div>
-              </div>
-            ))}
-          </div>
-
-          {/* Two published endpoints only; no path between them is drawn. */}
-          <figure className="mt-6 rounded-xl border border-line bg-canvas p-5">
-            <div className="num flex items-end justify-between gap-4">
-              <div>
-                <div className="text-[12px] text-ink-3">Start · Jun 2025</div>
-                <div className="font-display text-[32px] leading-none text-ink">₹15L</div>
-              </div>
-              <div className="text-right">
-                <div className="text-[12px] text-ink-3">End · Feb 2026</div>
-                <div className="font-display text-[32px] leading-none text-signal">₹37.62L</div>
-              </div>
-            </div>
-            <div className="mt-4 flex h-3 overflow-hidden rounded-sm" aria-hidden>
-              <div className="bg-ink-3/70" style={{ width: `${startPct}%` }} />
-              <div className="flex-1 bg-signal" />
-            </div>
-            <figcaption className="num mt-3 flex flex-wrap justify-between gap-2 text-[12px] text-ink-3">
-              <span>Starting capital</span>
-              <span>Gain of ₹{(END_L - START_L).toFixed(2)}L</span>
-            </figcaption>
-          </figure>
+      {/* Real screen from Stocky Terminal; it runs past the fold and fades into the page. */}
+      <div className="rise relative mt-10 md:mt-16">
+        <div className="shot w-[190%] sm:w-[140%] md:w-full [mask-image:linear-gradient(to_bottom,#000_72%,transparent)]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`${IMG}/terminal-markets-2400.webp`}
+            srcSet={`${IMG}/terminal-markets-1200.webp 1200w, ${IMG}/terminal-markets-2400.webp 2400w`}
+            sizes="(min-width: 1280px) 1200px, (min-width: 768px) 100vw, 190vw"
+            width={2400}
+            height={1380}
+            alt="Stocky Terminal markets view: NSE and BSE indices with prices, changes, 52-week position and 7-day sparklines"
+            fetchPriority="high"
+          />
         </div>
       </div>
     </section>
   );
 }
 
-function Horizon() {
+function Proof() {
   return (
-    <section aria-labelledby="horizon" className="mx-auto max-w-[76rem] px-4 py-16 md:px-8 md:py-24">
-      <div className="max-w-[40rem]">
-        <h2 id="horizon" className="font-display text-[clamp(2.25rem,3.6vw,3.25rem)] leading-[0.95] text-ink">
-          On the horizon
-        </h2>
-        <p className="mt-3 text-[16px] leading-relaxed text-ink-2">Three things in the works.</p>
-      </div>
-
-      <div className="mt-10 grid gap-4 md:grid-cols-2">
-        <article className="card grid gap-6 rounded-xl p-6 md:col-span-2 md:p-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
-          <div>
-          <h3 className="text-[24px] font-semibold leading-tight tracking-[-0.015em] text-ink md:text-[28px]">
-            A mind trained on Indian markets.
-          </h3>
-          <p className="mt-3 max-w-[56ch] text-[16px] leading-relaxed text-ink-2">
-            A fine-tuned LLM chat interface built on Claude Opus 4.6, purpose-built for NSE, BSE, and the patterns that
-            move them. Ask anything. Get a take, not a disclaimer.
-          </p>
-          </div>
-          <div className="rounded-lg border border-line bg-canvas p-4 md:p-5">
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-[12px] text-ink-2">Reasoning trace</span>
-              <span className="text-[11px] font-medium text-ink-3">Sample</span>
-            </div>
-            <p className="mt-3 font-mono text-[13px] text-ink-2">
-              <span className="text-signal">›</span> Is the PSU bank rally still worth chasing?
+    <section
+      aria-label="Track record"
+      className="mx-auto max-w-[80rem] px-4 pb-24 pt-8 md:px-10 md:pb-40"
+    >
+      <div className="grid grid-cols-3 gap-4 md:gap-10">
+        {PROOF.map((m) => (
+          <div key={m.label} className="border-t border-line pt-5">
+            <p className="num font-display text-[clamp(2.5rem,9vw,8.5rem)] leading-[0.9] text-ink">
+              {m.value}
             </p>
-            <ol className="mt-4 space-y-2.5 text-[14px]">
-              {[
-                ["read", "Index breadth, delivery volumes, sector index trend"],
-                ["check", "Results calendar, block deals, credit growth data"],
-                ["weigh", "Momentum against valuation and crowding"],
-                ["answer", "Trend is intact, entries are late. Add on pullbacks, not breakouts."],
-              ].map(([k, v], i) => (
-                <li key={k} className="grid grid-cols-[1.5rem_4.5rem_minmax(0,1fr)] items-baseline gap-2">
-                  <span className="num font-mono text-[12px] text-ink-3">{i + 1}</span>
-                  <span className="font-mono text-[12px] text-signal">{k}</span>
-                  <span className={k === "answer" ? "text-ink" : "text-ink-2"}>{v}</span>
-                </li>
-              ))}
-            </ol>
+            <p className="mt-3 text-[13px] text-ink-3 md:text-[15px]">
+              {m.label}
+            </p>
           </div>
-        </article>
+        ))}
+      </div>
+      <p className="mt-10 text-[13px] leading-relaxed text-ink-3 md:text-[14px]">
+        <span className="num">₹15L to ₹37.62L</span>, June 2025 to February
+        2026. Past results do not predict future results.
+      </p>
+    </section>
+  );
+}
 
-        <article className="card flex flex-col rounded-xl p-6">
-          <h3 className="text-[20px] font-semibold leading-tight tracking-[-0.01em] text-ink">Your portfolio on autopilot.</h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
-            Full portfolio automation, from entry logic to risk management to rebalancing. Define your rules once.
-            Stocky executes, monitors, and adapts.
-          </p>
-          <div className="mt-5 rounded-lg border border-line bg-canvas p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-[12px] text-ink-2">Guardrails</span>
-              <span className="text-[11px] font-medium text-ink-3">Sample</span>
-            </div>
-            <dl className="num mt-3 space-y-1.5 font-mono text-[12px]">
-              {[
-                ["max_position", "10% of book"],
-                ["daily_loss", "halt at −1.5%"],
-                ["rebalance", "monthly"],
-                ["orders", "confirm first"],
-              ].map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-3">
-                  <dt className="text-ink-3">{k}</dt>
-                  <dd className="text-ink">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </article>
+type Door = {
+  pos?: string;
+  href: string;
+  name: string;
+  line: string;
+  src: string;
+  srcSet: string;
+  w: number;
+  h: number;
+  alt: string;
+  external?: boolean;
+};
 
-        <article className="card flex flex-col rounded-xl p-6">
-          <h3 className="text-[20px] font-semibold leading-tight tracking-[-0.01em] text-ink">Your market. Delivered.</h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
-            Timely news, portfolio movements, and the signals that matter, delivered straight to your inbox. No noise.
-            No searching. Just clarity, when it counts.
-          </p>
-          <div className="mt-5 rounded-lg border border-line bg-canvas p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-[12px] text-ink-2">Morning brief</span>
-              <span className="text-[11px] font-medium text-ink-3">Sample</span>
-            </div>
-            <ul className="mt-3 space-y-1.5 text-[13px] text-ink">
-              <li>Pre-open cues point to a flat start.</li>
-              <li>Two of your holdings report results today.</li>
-              <li>One stop-loss sits within 2% of price.</li>
-            </ul>
-          </div>
-        </article>
+function DoorCard({
+  d,
+  className = "",
+  big = false,
+}: {
+  d: Door;
+  className?: string;
+  big?: boolean;
+}) {
+  return (
+    <a
+      href={d.href}
+      {...(d.external ? { target: "_blank", rel: "noopener" } : {})}
+      className={`group flex flex-col overflow-hidden rounded-[14px] border border-line bg-surface transition-colors hover:border-line-strong ${className}`}
+    >
+      <div className="relative min-h-0 flex-1 overflow-hidden border-b border-line">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={d.src}
+          srcSet={d.srcSet}
+          sizes={
+            big
+              ? "(min-width: 1024px) 760px, 100vw"
+              : "(min-width: 1024px) 440px, 100vw"
+          }
+          width={d.w}
+          height={d.h}
+          alt={d.alt}
+          loading="lazy"
+          className={`h-full w-full object-cover ${d.pos ?? "object-left-top"}`}
+        />
+      </div>
+      <div className="flex items-baseline justify-between gap-4 px-5 py-4 md:px-6 md:py-5">
+        <span className="font-display text-[28px] leading-none text-ink md:text-[32px]">
+          {d.name}
+        </span>
+        <span className="text-right text-[14px] text-ink-2">
+          {d.line}{" "}
+          <span
+            aria-hidden
+            className="text-ink-3 transition-colors group-hover:text-signal"
+          >
+            →
+          </span>
+        </span>
+      </div>
+    </a>
+  );
+}
+
+const DOORS: Door[] = [
+  {
+    href: "/terminal",
+    name: "Terminal",
+    line: "Every market, one screen.",
+    src: `${IMG}/terminal-map-1600.webp`,
+    srcSet: `${IMG}/terminal-map-800.webp 800w, ${IMG}/terminal-map-1600.webp 1600w`,
+    w: 1600,
+    h: 1161,
+    alt: "Stocky Terminal map: shipping routes, ports, exchanges and live news around India",
+  },
+  {
+    href: "/signals",
+    pos: "object-[center_35%]",
+    name: "Signals",
+    line: "Trade calls from AI agents.",
+    src: `${IMG}/signals-performance-1400.webp`,
+    srcSet: `${IMG}/signals-performance-700.webp 700w, ${IMG}/signals-performance-1400.webp 1400w`,
+    w: 1400,
+    h: 1066,
+    alt: "Stocky Signals performance chart since August 2026",
+  },
+  {
+    href: APP_URL,
+    name: "Stocky AI",
+    line: "Ask about any stock.",
+    src: `${IMG}/stocky-ai-overview-800.webp`,
+    srcSet: `${IMG}/stocky-ai-overview-800.webp 800w`,
+    w: 800,
+    h: 410,
+    alt: "Stocky AI chat answering a market overview question with index cards",
+    external: true,
+  },
+];
+
+function Products() {
+  return (
+    <section
+      aria-labelledby="products"
+      className="mx-auto max-w-[80rem] px-4 pb-24 md:px-10 md:pb-40"
+    >
+      <h2
+        id="products"
+        className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.9] text-ink"
+      >
+        Three ways in.
+      </h2>
+      <div className="mt-10 grid gap-4 md:mt-14 lg:h-[760px] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:grid-rows-2 lg:gap-5">
+        <DoorCard d={DOORS[0]} big className="lg:row-span-2" />
+        <DoorCard d={DOORS[1]} />
+        <DoorCard d={DOORS[2]} />
       </div>
     </section>
   );
 }
 
-function Platform() {
+function Close() {
   return (
-    <section aria-labelledby="platform" className="border-t border-line">
-      <div className="mx-auto max-w-[76rem] px-4 py-16 md:px-8 md:py-24">
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6">
-          <h2 id="platform" className="font-display text-[clamp(2.25rem,3.6vw,3.25rem)] leading-[0.95] text-ink">
-            Seven tools. One conversation.
-          </h2>
-          <p className="max-w-[52ch] self-end text-[16px] leading-relaxed text-ink-2">
-            News, research, options, analysis, data, charts and trading, all in Stocky. Pick a workflow to see the
-            question you would ask instead of opening another tab.
-          </p>
-        </div>
-        <div className="mt-10">
-          <PlatformSwitcher />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Closing() {
-  return (
-    <section className="mx-auto max-w-[76rem] px-4 pb-16 md:px-8 md:pb-24">
-      <div className="card grain grid gap-8 overflow-hidden rounded-2xl p-8 md:p-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
-        <div>
-          <h2 className="font-display display-xl text-ink">Built for those who move first.</h2>
-          <p className="mt-4 max-w-[48ch] text-[17px] leading-relaxed text-ink-2">
-            Ask Stocky about any NSE or BSE stock, then take it to the Terminal or the community.
-          </p>
-        </div>
-        <div className="flex flex-col items-start gap-4 lg:items-end">
-          <PrimaryCta />
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
-            <a href="/terminal" className="text-ink-2 underline-offset-4 hover:text-ink hover:underline">
-              Open Terminal <span aria-hidden>→</span>
-            </a>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener" className="text-ink-2 underline-offset-4 hover:text-ink hover:underline">
-              Join WhatsApp <span aria-hidden>→</span>
-            </a>
-          </div>
+    <section className="mx-auto max-w-[80rem] px-4 md:px-10">
+      <div className="border-t border-line py-24 md:py-36">
+        <h2 className="font-display max-w-[14ch] text-[clamp(3rem,7vw,6.5rem)] leading-[0.9] text-ink">
+          Built for those who move first.
+        </h2>
+        <div className="mt-10 flex items-center gap-6">
+          <Button />
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener"
+            className="text-[15px] text-ink-2 transition-colors hover:text-ink"
+          >
+            Join WhatsApp <span aria-hidden>→</span>
+          </a>
         </div>
       </div>
     </section>
@@ -335,33 +332,36 @@ function Footer() {
     { href: "/signals", label: "Signals", external: false },
     { href: BLOG_URL, label: "Blog", external: true },
     { href: WHATSAPP_URL, label: "WhatsApp", external: true },
-    { href: "https://charandeepkapoor.com", label: "By Charandeep Kapoor", external: true },
+    {
+      href: "https://charandeepkapoor.com",
+      label: "By Charandeep Kapoor",
+      external: true,
+    },
   ];
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto max-w-[76rem] px-4 py-10 md:px-8">
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto flex max-w-[80rem] flex-col gap-5 px-4 py-8 md:flex-row md:items-center md:justify-between md:px-10">
+        <div className="flex items-center gap-4">
           <Link href="/" aria-label="Stocky home">
             <Wordmark />
           </Link>
-          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-[14px]">
-            {links.map((l) => (
-              <li key={l.label}>
-                <a
-                  href={l.href}
-                  {...(l.external ? { target: "_blank", rel: "noopener" } : {})}
-                  className="text-ink-2 transition-colors hover:text-ink"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <span className="text-[12px] text-ink-3">
+            Not affiliated with Zerodha.
+          </span>
         </div>
-        <p className="mt-8 max-w-[80ch] text-[12px] leading-relaxed text-ink-3">
-          Not affiliated with Zerodha, TradingView, Sensibull, Tijori, Moneycontrol, LiveMint or Inshorts. Their names
-          belong to their owners. Examples on this page are illustrative and are not investment advice.
-        </p>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
+          {links.map((l) => (
+            <li key={l.label}>
+              <a
+                href={l.href}
+                {...(l.external ? { target: "_blank", rel: "noopener" } : {})}
+                className="text-ink-2 transition-colors hover:text-ink"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );
@@ -369,14 +369,15 @@ function Footer() {
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-x-clip">
+    <>
       <Header />
-      <Hero />
-      <TrackRecord />
-      <Horizon />
-      <Platform />
-      <Closing />
+      <main className="overflow-x-clip">
+        <Hero />
+        <Proof />
+        <Products />
+        <Close />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

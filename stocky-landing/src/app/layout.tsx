@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 
 // Tanker (display) and Switzer (body) are Indian Type Foundry faces from Fontshare,
-// self-hosted under the ITF Free Font License. Geist Mono (OFL) is for market data only.
+// self-hosted under the ITF Free Font License.
 const display = localFont({
   src: "./fonts/Tanker-Regular.woff2",
   variable: "--font-display-face",
@@ -16,7 +16,6 @@ const display = localFont({
 const body = localFont({
   src: [
     { path: "./fonts/switzer-400.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/switzer-500.woff2", weight: "500", style: "normal" },
     { path: "./fonts/switzer-600.woff2", weight: "600", style: "normal" },
   ],
   variable: "--font-body",
@@ -24,13 +23,6 @@ const body = localFont({
   adjustFontFallback: false,
 });
 
-const data = localFont({
-  src: "./fonts/GeistMono-Variable.woff2",
-  variable: "--font-data",
-  weight: "100 900",
-  display: "swap",
-  adjustFontFallback: false,
-});
 
 export const metadata: Metadata = {
   title: "Stocky AI — AI Trading Assistant for Indian Markets",
@@ -189,7 +181,7 @@ export default function RootLayout({
         </Script>
       </head>
       <body
-        className={`${display.variable} ${body.variable} ${data.variable} antialiased`}
+        className={`${display.variable} ${body.variable} antialiased`}
       >
         {children}
       </body>
