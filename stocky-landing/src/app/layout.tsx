@@ -20,9 +20,9 @@ export const metadata: Metadata = {
   title: "Stocky AI — AI Trading Assistant for Indian Markets",
   description:
     "AI-powered stock analysis and trading assistant for Zerodha. Real-time market intelligence, portfolio automation, and trade execution for NSE & BSE.",
-  metadataBase: new URL("https://stockyai.xyz"),
+  metadataBase: new URL("https://stockyai.in"),
   alternates: {
-    canonical: "https://stockyai.xyz",
+    canonical: "https://stockyai.in",
   },
   keywords: [
     "AI trading assistant India",
@@ -37,23 +37,23 @@ export const metadata: Metadata = {
   creator: "Charandeep Kapoor",
   icons: {
     icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/home-static/favicon.svg", type: "image/svg+xml" },
+      { url: "/home-static/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/home-static/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
-    apple: "/apple-touch-icon.png",
+    apple: "/home-static/apple-touch-icon.png",
   },
   openGraph: {
     title: "Stocky AI — AI Trading Assistant for Indian Markets",
     description:
       "AI-powered stock analysis and trading for Zerodha. Real-time market intelligence, portfolio automation, and 150%+ verified returns.",
-    url: "https://stockyai.xyz",
+    url: "https://stockyai.in",
     siteName: "Stocky AI",
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: "/og-image.png",
+        url: "/home-static/og-image.png",
         width: 1200,
         height: 630,
         alt: "Stocky AI — AI Trading Assistant for Indian Markets with Zerodha Integration",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     title: "Stocky AI — AI Trading Assistant for Indian Markets",
     description:
       "AI-powered stock analysis and trading for Zerodha. 150%+ returns, 3.29 Sharpe, 72.9% win rate.",
-    images: ["/og-image.png"],
+    images: ["/home-static/og-image.png"],
   },
   robots: {
     index: true,
@@ -142,7 +142,7 @@ export default function RootLayout({
                   "@type": "Organization",
                   "name": "Stocky AI",
                   "url": "https://stockyai.xyz",
-                  "logo": "https://stockyai.xyz/logo-mark.png",
+                  "logo": "https://stockyai.in/home-static/logo-mark.png",
                   "sameAs": [
                     "https://charandeepkapoor.com",
                     "https://llm.stockyai.xyz",

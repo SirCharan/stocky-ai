@@ -123,13 +123,18 @@ export default function Home() {
             WhatsApp
           </a>
           <a
-            href="https://terminal.stockyai.xyz"
-            target="_blank"
-            rel="noopener"
+            href="/terminal"
             className="text-xs px-3 py-1.5 rounded border hover:opacity-80 transition-opacity"
             style={{ color: "#F5F0EB", borderColor: "rgba(245,240,235,0.2)" }}
           >
             Terminal
+          </a>
+          <a
+            href="/signals"
+            className="text-xs px-3 py-1.5 rounded border hover:opacity-80 transition-opacity"
+            style={{ color: "#F5F0EB", borderColor: "rgba(245,240,235,0.2)" }}
+          >
+            Signals
           </a>
           <a
             href="https://llm.stockyai.xyz"
@@ -393,7 +398,7 @@ export default function Home() {
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="/logo-mark.png"
+                      src="/home-static/logo-mark.png"
                       alt="Stocky"
                       width={32}
                       height={32}
