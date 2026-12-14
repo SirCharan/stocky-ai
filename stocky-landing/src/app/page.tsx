@@ -102,7 +102,7 @@ export default function Home() {
         <a href="https://stockyai.xyz" className="font-cursive text-2xl tracking-wide" style={{ color: "#F5F0EB" }}>
           Stocky
         </a>
-        <div className="flex items-center gap-2 md:gap-3">
+        <div className="flex flex-wrap justify-end items-center gap-2 md:gap-3">
           <a
             href="https://terminal.stockyai.xyz/blog"
             target="_blank"
