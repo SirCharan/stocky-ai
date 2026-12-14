@@ -1,19 +1,35 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Geist } from "next/font/google";
-import { Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Tanker (display) and Switzer (body) are Indian Type Foundry faces from Fontshare,
+// self-hosted under the ITF Free Font License. Geist Mono (OFL) is for market data only.
+const display = localFont({
+  src: "./fonts/Tanker-Regular.woff2",
+  variable: "--font-display-face",
+  weight: "400",
+  display: "swap",
+  adjustFontFallback: false,
 });
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: ["400", "500", "600", "700"],
+const body = localFont({
+  src: [
+    { path: "./fonts/switzer-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/switzer-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/switzer-600.woff2", weight: "600", style: "normal" },
+  ],
+  variable: "--font-body",
+  display: "swap",
+  adjustFontFallback: false,
+});
+
+const data = localFont({
+  src: "./fonts/GeistMono-Variable.woff2",
+  variable: "--font-data",
+  weight: "100 900",
+  display: "swap",
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -37,6 +53,7 @@ export const metadata: Metadata = {
   creator: "Charandeep Kapoor",
   icons: {
     icon: [
+      { url: "/home-static/favicon.ico", sizes: "any" },
       { url: "/home-static/favicon.svg", type: "image/svg+xml" },
       { url: "/home-static/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/home-static/favicon-16x16.png", sizes: "16x16", type: "image/png" },
@@ -46,7 +63,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Stocky AI — AI Trading Assistant for Indian Markets",
     description:
-      "AI-powered stock analysis and trading for Zerodha. Real-time market intelligence, portfolio automation, and 150%+ verified returns.",
+      "AI-powered stock analysis and trading for Zerodha. Real-time market intelligence, portfolio automation, and trade execution.",
     url: "https://stockyai.in",
     siteName: "Stocky AI",
     locale: "en_IN",
@@ -86,7 +103,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <script
           type="application/ld+json"
@@ -172,7 +189,7 @@ export default function RootLayout({
         </Script>
       </head>
       <body
-        className={`${geistSans.variable} ${playfair.variable} antialiased`}
+        className={`${display.variable} ${body.variable} ${data.variable} antialiased`}
       >
         {children}
       </body>
